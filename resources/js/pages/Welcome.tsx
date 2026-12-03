@@ -15,6 +15,15 @@ export default function Welcome({ laravelVersion }: Props) {
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
                 <Terrain />
 
+                <main className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+                    <h1 className="font-medium text-4xl tracking-tight text-zinc-900 sm:text-6xl">
+                        Halo dari Laravel Go
+                    </h1>
+                    <p className="text-base text-zinc-600 sm:text-lg">
+                        Dibuild di GitHub Actions, live di server sendiri &middot; v{laravelVersion}
+                    </p>
+                </main>
+
                 <footer className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-4">
                     <img
                         src={laravel}
