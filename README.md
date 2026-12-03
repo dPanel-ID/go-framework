@@ -17,6 +17,15 @@ Laravel for Go is a full-stack web framework built for ambitious applications. W
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Deploy with dPanel
+
+This repository is the [Laravel for Go](https://github.com/laravel/go) starter application (built on the [go-framework](https://github.com/laravel/go-framework)), with two small scripts so [dPanel](https://dnocs.devetek.app) can build and run it on your own server:
+
+- `scripts/dpanel/build.sh`: `npm ci && npm run build`, then `go build -o app .` for the server's OS and architecture. Go and Node.js come from dPanel's `go` and `nodejs` runtime modules. The build runs on the server, or on GitHub Actions when the application builds there.
+- `scripts/dpanel/start.sh`: `./app migrate --force`, then `./app` on the port dPanel gives in `$PORT` (`SERVER_HOST=0.0.0.0`). Without `APP_KEY`, it generates one on the server once and keeps it.
+
+In dPanel: Build step `./scripts/dpanel/build.sh`, Runtime command `./scripts/dpanel/start.sh`, port `8000`, runtimes Go and Node.js, a PostgreSQL database passed as `DATABASE_URL`, and `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://your-domain`. Point the load balancer's health check at `/up`.
+
 ## Learning Laravel
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
